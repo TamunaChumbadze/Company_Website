@@ -1,0 +1,19 @@
+<!-- templates/home.html -->
+
+<!-- თაგი; კონტენტი; ფილტრი -->
+ 
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Company HomePage</h1>
+<p>The current date and time is: {% now "DATETIME_FORMAT" %}</p> <!--ეს არის თაგის ფორმატი -->
+<p>There are {{ inventory_list|length }} items in inventory.</p> <!-- ეს არის კონტექსტი -->
+<ul>
+  {% for item in inventory_list %}
+    <li>{{ item }}</li>
+  {% endfor %}  <!-- ამის მითითება არ უნდა დაგვავიწყდეს, ეს ასრულებს ლუპს  -->
+</ul>
+<p>{{ greeting|title }}</p> <!-- ეს არის ფილტრი, რომელიც ასრულებს ტექსტის ფორმატირებას -->
+
+{% endblock content %}
